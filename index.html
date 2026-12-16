@@ -4,19 +4,50 @@ layout: null
 {%- capture game -%}{% include astro-base-15.3.html %}{%- endcapture -%}
 {%- capture orientation_css %}
  
-/* 15.4 • Mobile landscape only. Desktop layout stays unchanged. */
+/* 15.5 • Mobile landscape only. Desktop layout stays unchanged. */
 #rotateGate[hidden]{display:none!important}
 #rotateGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;background:radial-gradient(ellipse at 50% 35%,#303484,#111334 60%,#080b20);padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center;color:#fff}
 .rotate-card{max-width:380px;display:grid;justify-items:center;gap:14px}.rotate-card svg{width:114px;height:114px;filter:drop-shadow(0 0 15px #8e9bff66)}.rotate-card h2{margin:0;color:#ffe27c;font-size:clamp(24px,7vw,34px);line-height:1.1}.rotate-card p{margin:0;color:#dce4ff;font-size:15px;line-height:1.5}.rotate-card .btn{min-height:44px}.rotate-kicker{font-size:12px;letter-spacing:2px;color:#99e5f4;font-weight:800}.rotate-card small{color:#a7b5dd;font-size:12px}
 body.rotation-blocked{overflow:hidden;touch-action:none}body.rotation-blocked #game{visibility:hidden;pointer-events:none}
 @media (orientation:landscape){body.mobile-landscape{min-height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:none}body.mobile-landscape .controls{left:max(2.2vw,env(safe-area-inset-left));right:max(2.2vw,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom))}}
+/* 15.5 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
+#mobileFullScreen[hidden]{display:none!important}
+#mobileFullScreen{display:none}
+body.mobile-landscape{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;min-height:0;padding:0!important;margin:0;overflow:hidden;overscroll-behavior:none;background:#10132c;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(10px,env(safe-area-inset-left));--safe-right:max(10px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom))}
+body.mobile-landscape #game{position:relative;width:100%!important;height:100%!important;max-width:none;min-width:0;margin:0;padding:0;overflow:hidden}
+body.mobile-landscape #game>.screen{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+body.mobile-landscape #cv{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto;object-fit:fill}
+body.mobile-landscape .arcade{inset:0;border-radius:0}
+body.mobile-landscape #arcadeHome .home-copy,body.mobile-landscape #arcadeHome .hit,body.mobile-landscape #arcadeHome .home-version{margin-left:env(safe-area-inset-left)}
+body.mobile-landscape #arcadeHome .home-stars{right:max(4%,var(--safe-right))}
+body.mobile-landscape #arcadeHome h1{font-size:min(9cqw,20dvh)}
+body.mobile-landscape .hero-select{border:0;border-radius:0;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);gap:1.5dvh}
+body.mobile-landscape .hero-choice canvas.hero-preview{max-height:38dvh;object-fit:contain}
+body.mobile-landscape .hero-choice{padding:1dvh 4%;gap:2px}
+body.mobile-landscape .hero-select h2{font-size:min(4.2cqw,7dvh)}
+body.mobile-landscape .hero-choice strong{font-size:min(3cqw,5.5dvh)}
+body.mobile-landscape .hero-actions .btn{padding:1.5dvh 8px}
+body.mobile-landscape .arcade-dialog{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+body.mobile-landscape .overlay{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);overflow:auto}
+body.mobile-landscape .top{position:absolute;z-index:6;top:max(calc(14dvh + env(safe-area-inset-top)),40px);right:var(--safe-right);margin:0;gap:4px;pointer-events:none}
+body.mobile-landscape .top .brand{display:none}
+body.mobile-landscape .top .btn{pointer-events:auto;font-size:clamp(10px,2.7dvh,14px);padding:5px 8px;min-height:30px;background:#1a245ac9;backdrop-filter:blur(3px)}
+body.mobile-landscape .controls{position:absolute;left:var(--safe-left);right:var(--safe-right);bottom:var(--safe-bottom);top:auto;margin:0;z-index:4;pointer-events:none;align-items:flex-end}
+body.mobile-landscape .controls .control{pointer-events:auto;min-width:clamp(44px,13dvh,72px);min-height:clamp(44px,13dvh,72px);opacity:.84;touch-action:none}
+body.mobile-landscape .help{display:none!important}
+body.mobile-landscape.menu-ui .shop-entry{position:absolute;bottom:var(--safe-bottom);right:var(--safe-right);z-index:6;margin:0;min-width:0;padding:6px 10px;font-size:clamp(10px,2.8dvh,14px)}
+body.mobile-landscape.menu-ui:has(#arcadeHome[hidden]) .shop-entry{display:none}
+body.mobile-landscape #mobileFullScreen:not([hidden]){display:grid;place-items:center;position:absolute;z-index:8;top:var(--safe-top);left:50%;transform:translateX(-50%);min-width:42px;min-height:34px;padding:4px 10px;font-size:14px;background:#17214de0;border:1px solid #9faeff;border-radius:9px;color:white;touch-action:manipulation}
+body.mobile-landscape:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(14dvh + env(safe-area-inset-top)),40px);left:var(--safe-left);transform:none}
+body.mobile-landscape:has(#arcadeDialog:not([hidden])) #mobileFullScreen{display:none!important}
+
 </style><!-- Embedded Poppins Bold{% endcapture -%}
-{%- capture body_with_gate %}<body class="menu-ui"><section id="rotateGate" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle"><div class="rotate-card"><span class="rotate-kicker">✦ ASTRO QUEST ✦</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="37" y="12" width="46" height="80" rx="8" stroke="#9aaaff" stroke-width="4" stroke-dasharray="6 5" opacity=".55"/><g transform="rotate(-90 60 60)"><rect x="37" y="20" width="46" height="80" rx="8" fill="#17234e" stroke="#ffe27c" stroke-width="4"/><rect x="43" y="30" width="34" height="60" rx="3" fill="#384a9e"/><path d="M50 75l9-15 7 8 6-10" stroke="#b6eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="95" r="2" fill="#ffe27c"/></g><path d="M94 20a37 37 0 0 1 11 28m-8-7 8 9 8-10" stroke="#79e8e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="rotateTitle" data-copy-en="ROTATE YOUR PHONE" data-copy-es="GIRA TU MÓVIL">ROTATE YOUR PHONE</h2><p data-copy-en="Astro Quest is designed to play in landscape. Turn your device sideways to continue." data-copy-es="Astro Quest se juega en horizontal. Gira tu dispositivo para continuar.">Astro Quest is designed to play in landscape. Turn your device sideways to continue.</p><button class="btn primary" id="rotateFullscreen" type="button" hidden data-copy-en="TRY FULL SCREEN" data-copy-es="PROBAR PANTALLA COMPLETA">TRY FULL SCREEN</button><small data-copy-en="If rotation is locked, enable auto-rotate on your phone." data-copy-es="Si el giro está bloqueado, activa la rotación automática del móvil.">If rotation is locked, enable auto-rotate on your phone.</small></div></section><main id="game">{% endcapture -%}
+{%- capture body_with_gate %}<body class="menu-ui"><section id="rotateGate" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle"><div class="rotate-card"><span class="rotate-kicker">✦ ASTRO QUEST ✦</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="37" y="12" width="46" height="80" rx="8" stroke="#9aaaff" stroke-width="4" stroke-dasharray="6 5" opacity=".55"/><g transform="rotate(-90 60 60)"><rect x="37" y="20" width="46" height="80" rx="8" fill="#17234e" stroke="#ffe27c" stroke-width="4"/><rect x="43" y="30" width="34" height="60" rx="3" fill="#384a9e"/><path d="M50 75l9-15 7 8 6-10" stroke="#b6eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="95" r="2" fill="#ffe27c"/></g><path d="M94 20a37 37 0 0 1 11 28m-8-7 8 9 8-10" stroke="#79e8e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="rotateTitle" data-copy-en="ROTATE YOUR PHONE" data-copy-es="GIRA TU MÓVIL">ROTATE YOUR PHONE</h2><p data-copy-en="Astro Quest is designed to play in landscape. Turn your device sideways to continue." data-copy-es="Astro Quest se juega en horizontal. Gira tu dispositivo para continuar.">Astro Quest is designed to play in landscape. Turn your device sideways to continue.</p><button class="btn primary" id="rotateFullscreen" type="button" hidden data-copy-en="TRY FULL SCREEN" data-copy-es="PROBAR PANTALLA COMPLETA">TRY FULL SCREEN</button><small data-copy-en="If rotation is locked, enable auto-rotate on your phone." data-copy-es="Si el giro está bloqueado, activa la rotación automática del móvil.">If rotation is locked, enable auto-rotate on your phone.</small></div></section><main id="game"><button id="mobileFullScreen" class="btn" type="button" hidden aria-label="Full screen" title="Full screen">⛶</button>{% endcapture -%}
 {%- capture language_initialization %}let language='en';
 let rotationBlocked=false;{% endcapture -%}
 {%- capture orientation_js %}
 // Mobile orientation gate. Screen Orientation API is best-effort; the gate works on iOS too.
-const rotateGate=$('#rotateGate'),rotateFullscreen=$('#rotateFullscreen');
+const rotateGate=$('#rotateGate'),rotateFullscreen=$('#rotateFullscreen'),mobileFullScreen=$('#mobileFullScreen');
 const rotatePortrait=matchMedia('(orientation: portrait)');
 const coarseTouch=matchMedia('(any-pointer: coarse)');
 function mobileOrientationDevice(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)|| (coarseTouch.matches&&navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<=1024));}
@@ -25,17 +56,22 @@ function refreshOrientation(){
  document.body.classList.toggle('mobile-landscape',mobile&&!blocked);
  if(blocked!==rotationBlocked){rotationBlocked=blocked;resetKeys();if(flight){flight.pointer=null;flight.target=null;}last=0;acc=0;}
  rotateGate.hidden=!blocked;$('#game').inert=blocked;document.body.classList.toggle('rotation-blocked',blocked);
- rotateFullscreen.hidden=!(document.fullscreenEnabled&&document.documentElement.requestFullscreen&&screen.orientation&&screen.orientation.lock);
+ const supported=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
+ rotateFullscreen.hidden=!supported;mobileFullScreen.hidden=!mobile||blocked||!supported;
+ mobileFullScreen.textContent=document.fullscreenElement?'↙':'⛶';const fsLabel=document.fullscreenElement?L('Exit full screen','Salir de pantalla completa'):L('Full screen','Pantalla completa');mobileFullScreen.title=fsLabel;mobileFullScreen.setAttribute('aria-label',fsLabel);
 }
 async function tryLandscapeLock(){if(!mobileOrientationDevice()||!document.fullscreenElement||!screen.orientation||!screen.orientation.lock)return;try{await screen.orientation.lock('landscape');}catch(e){/* Manual rotation remains available. */}}
-rotateFullscreen.addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await tryLandscapeLock();}catch(e){/* Manual rotation remains available. */}refreshOrientation();});
+async function enterMobileFullScreen(){try{if(!document.fullscreenElement&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();await tryLandscapeLock();}}catch(e){/* Browser may require manual rotation or installed web app. */}refreshOrientation();}
+ rotateFullscreen.addEventListener('click',enterMobileFullScreen);
+ mobileFullScreen.addEventListener('click',async()=>{if(document.fullscreenElement){try{await document.exitFullscreen();}catch(e){}refreshOrientation();}else await enterMobileFullScreen();});
+ let mobileFullscreenAttempted=false;document.addEventListener('click',e=>{if(mobileFullscreenAttempted||!mobileOrientationDevice()||rotationBlocked||!e.target.closest('#arcadePlay,#mobilePlay,#mapStart'))return;mobileFullscreenAttempted=true;enterMobileFullScreen();},true);
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)tryLandscapeLock();refreshOrientation();});
-window.addEventListener('resize',refreshOrientation,{passive:true});window.addEventListener('orientationchange',refreshOrientation,{passive:true});
+window.addEventListener('resize',refreshOrientation,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',refreshOrientation,{passive:true});window.addEventListener('orientationchange',refreshOrientation,{passive:true});
 if(rotatePortrait.addEventListener)rotatePortrait.addEventListener('change',refreshOrientation);else if(rotatePortrait.addListener)rotatePortrait.addListener(refreshOrientation);
 window.addEventListener('keydown',e=>{if(rotationBlocked&&e.target!==rotateFullscreen){e.preventDefault();e.stopImmediatePropagation();}},true);
 
 updateHeroUI();openHome();refreshOrientation();requestAnimationFrame(loop);{% endcapture -%}
-{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.4 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.4 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.4</span>' -%}
+{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.5 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.5 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.5</span>' | replace: '15.3 · STAR VOYAGE', '15.5 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.5 · VIAJE ESTELAR' -%}
 {%- assign game = game | replace: '</style><!-- Embedded Poppins Bold', orientation_css | replace: '<body class="menu-ui"><main id="game">', body_with_gate -%}
 {%- assign game = game | replace: "let language='en';", language_initialization | replace: 'const active=musicEnabled&&!document.hidden', 'const active=musicEnabled&&!rotationBlocked&&!document.hidden' -%}
 {%- assign game = game | replace: 'function loop(now){syncMusic();if(!last)', 'function loop(now){syncMusic();if(rotationBlocked){last=now;acc=0;requestAnimationFrame(loop);return;}if(!last)' | replace: 'updateHeroUI();openHome();requestAnimationFrame(loop);', orientation_js -%}
