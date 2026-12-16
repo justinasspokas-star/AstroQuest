@@ -4,51 +4,47 @@ layout: null
 {%- capture game -%}{% include astro-base-15.3.html %}{%- endcapture -%}
 {%- capture orientation_css %}
  
-/* 15.7 • Mobile landscape only. Desktop layout stays unchanged. */
-#rotateGate[hidden]{display:none!important}
-#rotateGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;background:radial-gradient(ellipse at 50% 35%,#303484,#111334 60%,#080b20);padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center;color:#fff}
-.rotate-card{max-width:380px;display:grid;justify-items:center;gap:14px}.rotate-card svg{width:114px;height:114px;filter:drop-shadow(0 0 15px #8e9bff66)}.rotate-card h2{margin:0;color:#ffe27c;font-size:clamp(24px,7vw,34px);line-height:1.1}.rotate-card p{margin:0;color:#dce4ff;font-size:15px;line-height:1.5}.rotate-card .btn{min-height:44px}.rotate-kicker{font-size:12px;letter-spacing:2px;color:#99e5f4;font-weight:800}.rotate-card small{color:#a7b5dd;font-size:12px}
-body.rotation-blocked{overflow:hidden;touch-action:none}body.rotation-blocked #game{visibility:hidden;pointer-events:none}
-@media (orientation:landscape){body.mobile-landscape{min-height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:none}body.mobile-landscape .controls{left:max(2.2vw,env(safe-area-inset-left));right:max(2.2vw,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom))}}
-/* 15.7 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
+/* 15.8 • Mobile landscape only. Desktop layout stays unchanged. */
+@media (orientation:landscape){body.mobile-landscape{min-height:calc(var(--aq-vh, 1dvh) * 100);padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:none}body.mobile-landscape .controls{left:max(2.2vw,env(safe-area-inset-left));right:max(2.2vw,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom))}}
+/* 15.8 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
 #mobileFullScreen[hidden]{display:none!important}
 #mobileFullScreen{display:none}
-body.mobile-landscape{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;min-height:0;padding:0!important;margin:0;overflow:hidden;overscroll-behavior:none;background:#10132c;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(10px,env(safe-area-inset-left));--safe-right:max(10px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom))}
+body.mobile-landscape{position:fixed;inset:0;display:block;width:100%;height:100%;height:calc(var(--aq-vh, 1dvh) * 100);min-height:0;padding:0!important;margin:0;overflow:hidden;overscroll-behavior:none;background:#10132c;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(10px,env(safe-area-inset-left));--safe-right:max(10px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom))}
 body.mobile-landscape #game{position:relative;width:100%!important;height:100%!important;max-width:none;min-width:0;margin:0;padding:0;overflow:hidden}
 body.mobile-landscape #game>.screen{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
 body.mobile-landscape #cv{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto;object-fit:fill}
 body.mobile-landscape .arcade{inset:0;border-radius:0}
 body.mobile-landscape #arcadeHome .home-copy,body.mobile-landscape #arcadeHome .hit,body.mobile-landscape #arcadeHome .home-version{margin-left:env(safe-area-inset-left)}
 body.mobile-landscape #arcadeHome .home-stars{right:max(4%,var(--safe-right))}
-body.mobile-landscape #arcadeHome h1{font-size:min(9cqw,20dvh)}
-body.mobile-landscape .hero-select{border:0;border-radius:0;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);gap:1.5dvh}
-body.mobile-landscape .hero-choice canvas.hero-preview{max-height:38dvh;object-fit:contain}
-body.mobile-landscape .hero-choice{padding:1dvh 4%;gap:2px}
-body.mobile-landscape .hero-select h2{font-size:min(4.2cqw,7dvh)}
-body.mobile-landscape .hero-choice strong{font-size:min(3cqw,5.5dvh)}
-body.mobile-landscape .hero-actions .btn{padding:1.5dvh 8px}
+body.mobile-landscape #arcadeHome h1{font-size:min(9cqw,calc(var(--aq-vh, 1dvh) * 20))}
+body.mobile-landscape .hero-select{border:0;border-radius:0;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);gap:calc(var(--aq-vh, 1dvh) * 1.5)}
+body.mobile-landscape .hero-choice canvas.hero-preview{max-height:calc(var(--aq-vh, 1dvh) * 38);object-fit:contain}
+body.mobile-landscape .hero-choice{padding:calc(var(--aq-vh, 1dvh) * 1) 4%;gap:2px}
+body.mobile-landscape .hero-select h2{font-size:min(4.2cqw,calc(var(--aq-vh, 1dvh) * 7))}
+body.mobile-landscape .hero-choice strong{font-size:min(3cqw,calc(var(--aq-vh, 1dvh) * 5.5))}
+body.mobile-landscape .hero-actions .btn{padding:calc(var(--aq-vh, 1dvh) * 1.5) 8px}
 body.mobile-landscape .arcade-dialog{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
 body.mobile-landscape .overlay{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);overflow:auto}
-body.mobile-landscape .top{position:absolute;z-index:6;top:max(calc(14dvh + env(safe-area-inset-top)),40px);right:var(--safe-right);margin:0;gap:4px;pointer-events:none}
+body.mobile-landscape .top{position:absolute;z-index:6;top:max(calc(calc(var(--aq-vh, 1dvh) * 14) + env(safe-area-inset-top)),40px);right:var(--safe-right);margin:0;gap:4px;pointer-events:none}
 body.mobile-landscape .top .brand{display:none}
-body.mobile-landscape .top .btn{pointer-events:auto;font-size:clamp(10px,2.7dvh,14px);padding:5px 8px;min-height:30px;background:#1a245ac9;backdrop-filter:blur(3px)}
+body.mobile-landscape .top .btn{pointer-events:auto;font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 2.7),14px);padding:5px 8px;min-height:30px;background:#1a245ac9;backdrop-filter:blur(3px)}
 body.mobile-landscape .controls{position:absolute;left:var(--safe-left);right:var(--safe-right);bottom:var(--safe-bottom);top:auto;margin:0;z-index:4;pointer-events:none;align-items:flex-end}
-body.mobile-landscape .controls .control{pointer-events:auto;min-width:clamp(44px,13dvh,72px);min-height:clamp(44px,13dvh,72px);opacity:.84;touch-action:none}
+body.mobile-landscape .controls .control{pointer-events:auto;min-width:clamp(44px,calc(var(--aq-vh, 1dvh) * 13),72px);min-height:clamp(44px,calc(var(--aq-vh, 1dvh) * 13),72px);opacity:.84;touch-action:none}
 body.mobile-landscape .help{display:none!important}
-body.mobile-landscape.menu-ui .shop-entry{position:absolute;bottom:var(--safe-bottom);right:var(--safe-right);z-index:6;margin:0;min-width:0;padding:6px 10px;font-size:clamp(10px,2.8dvh,14px)}
+body.mobile-landscape.menu-ui .shop-entry{position:absolute;bottom:var(--safe-bottom);right:var(--safe-right);z-index:6;margin:0;min-width:0;padding:6px 10px;font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 2.8),14px)}
 body.mobile-landscape.menu-ui:has(#arcadeHome[hidden]) .shop-entry{display:none}
 body.mobile-landscape #mobileFullScreen:not([hidden]){display:grid;place-items:center;position:absolute;z-index:8;top:var(--safe-top);left:50%;transform:translateX(-50%);min-width:42px;min-height:34px;padding:4px 10px;font-size:14px;background:#17214de0;border:1px solid #9faeff;border-radius:9px;color:white;touch-action:manipulation}
-body.mobile-landscape:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(14dvh + env(safe-area-inset-top)),40px);left:var(--safe-left);transform:none}
+body.mobile-landscape:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(calc(var(--aq-vh, 1dvh) * 14) + env(safe-area-inset-top)),40px);left:var(--safe-left);transform:none}
 body.mobile-landscape:has(#arcadeDialog:not([hidden])) #mobileFullScreen{display:none!important}
 
-/* 15.7 — mobile arcade controller and menu polish */
-body.mobile-landscape{--pad-button:clamp(44px,14dvh,68px);--pad-gap:clamp(5px,1.8dvh,9px);--pad-inset:clamp(8px,2.4dvh,14px)}
+/* 15.8 — mobile arcade controller and menu polish */
+body.mobile-landscape{--pad-button:clamp(44px,calc(var(--aq-vh, 1dvh) * 14),68px);--pad-gap:clamp(5px,calc(var(--aq-vh, 1dvh) * 1.8),9px);--pad-inset:clamp(8px,calc(var(--aq-vh, 1dvh) * 2.4),14px)}
 body.mobile-landscape .controls{left:max(var(--pad-inset),env(safe-area-inset-left));right:max(var(--pad-inset),env(safe-area-inset-right));bottom:max(var(--pad-inset),env(safe-area-inset-bottom));gap:var(--pad-gap);align-items:end;z-index:4}
 body.mobile-landscape .controls .group{display:grid;grid-template-columns:repeat(2,var(--pad-button));grid-template-rows:repeat(2,var(--pad-button));gap:var(--pad-gap);align-items:center;justify-items:center;position:relative}
 body.mobile-landscape .controls .group::before{content:'';position:absolute;inset:-5px;border-radius:22px;background:linear-gradient(145deg,#10183538,#10183512);pointer-events:none;z-index:-1}
 body.mobile-landscape .controls .control{--rim:#a4baff;--face:#506ca2;--base:#182d53;--edge:#0c1a36;display:grid;place-content:center;justify-items:center;gap:1px;width:var(--pad-button);height:var(--pad-button);min-width:0;min-height:0;padding:0!important;border-radius:19px;border:1.5px solid var(--rim);border-bottom:3px solid var(--edge);background:linear-gradient(155deg,var(--face),var(--base));box-shadow:inset 0 1px 0 #ffffff60,0 3px 0 var(--edge),0 5px 13px #0005;color:#fff;opacity:.86;font-size:0!important;line-height:1;text-shadow:0 2px 2px #0005;transition:opacity .1s,transform .09s,filter .09s,box-shadow .09s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
-body.mobile-landscape .controls .control::before{content:var(--pad-icon);font-family:system-ui,sans-serif;font-size:clamp(19px,6dvh,29px);font-weight:900;line-height:1}
-body.mobile-landscape .controls .control::after{content:var(--pad-name,'');font-size:clamp(8px,2.2dvh,11px);font-weight:850;line-height:1.15;letter-spacing:.15px;white-space:nowrap;text-shadow:0 1px 2px #0008}
+body.mobile-landscape .controls .control::before{content:var(--pad-icon);font-family:system-ui,sans-serif;font-size:clamp(19px,calc(var(--aq-vh, 1dvh) * 6),29px);font-weight:900;line-height:1}
+body.mobile-landscape .controls .control::after{content:var(--pad-name,'');font-size:clamp(8px,calc(var(--aq-vh, 1dvh) * 2.2),11px);font-weight:850;line-height:1.15;letter-spacing:.15px;white-space:nowrap;text-shadow:0 1px 2px #0008}
 body.mobile-landscape .controls .control.down,body.mobile-landscape .controls .control:active{opacity:1;transform:translateY(3px) scale(.96);filter:brightness(1.25);box-shadow:inset 0 2px 7px #0003,0 1px 0 var(--edge)}
 body.mobile-landscape .controls .control:focus-visible{outline:2px solid #fff;outline-offset:3px}
 body.mobile-landscape .controls [data-key=left]{grid-area:2/1;--pad-icon:'◀';--pad-name:'LEFT'}
@@ -62,8 +58,8 @@ body.mobile-landscape .controls [data-key=jet]{grid-area:1/2;--pad-icon:'🚀';-
 body.mobile-landscape.can-rise .controls [data-key=rise],body.mobile-landscape.can-descend .controls [data-key=duck]{--rim:#fff4af;--face:#e7ad48;--base:#ab6b31;--edge:#75481c;opacity:1}
 body.mobile-landscape.in-orbit .controls .group:last-child{display:flex;align-items:end;justify-content:end}
 body.mobile-landscape.in-orbit .controls [data-key=fire]{width:calc(var(--pad-button) * 1.35);height:calc(var(--pad-button) * 1.35);--pad-icon:'ϟ';--pad-name:'FIRE';gap:3px}
-body.mobile-landscape.in-orbit .controls [data-key=fire]::before{font-size:clamp(28px,8dvh,40px)}
-body.mobile-landscape.in-orbit .controls [data-key=fire]::after{content:var(--pad-name);font-size:clamp(10px,2.5dvh,13px)}
+body.mobile-landscape.in-orbit .controls [data-key=fire]::before{font-size:clamp(28px,calc(var(--aq-vh, 1dvh) * 8),40px)}
+body.mobile-landscape.in-orbit .controls [data-key=fire]::after{content:var(--pad-name);font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 2.5),13px)}
 body.mobile-landscape.in-orbit .controls [data-key=rise]{--pad-name:'UP'}
 body.mobile-landscape.in-orbit .controls [data-key=duck]{--pad-name:'DOWN'}
 html:lang(es) body.mobile-landscape .controls [data-key=left]{--pad-name:'IZQ'}
@@ -75,7 +71,7 @@ html:lang(es) body.mobile-landscape .controls [data-key=fire]{--pad-name:'LÁSER
 html:lang(es) body.mobile-landscape .controls [data-key=jet]{--pad-name:'IMPULSO'}
 body.mobile-landscape:has(#overlay:not([hidden])) .controls{visibility:hidden}
 body.mobile-landscape .top>div{display:flex;gap:5px;align-items:center}
-body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-width:40px;min-height:40px;border-radius:13px;border:1px solid #a1b7ec80;border-bottom:3px solid #111e3d;background:linear-gradient(155deg,#364976e6,#142448e8);box-shadow:0 3px 9px #0004;color:#eef6ff;font-size:clamp(10px,2.6dvh,13px);padding:6px 9px}
+body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-width:40px;min-height:40px;border-radius:13px;border:1px solid #a1b7ec80;border-bottom:3px solid #111e3d;background:linear-gradient(155deg,#364976e6,#142448e8);box-shadow:0 3px 9px #0004;color:#eef6ff;font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 2.6),13px);padding:6px 9px}
 body.mobile-landscape .top #pause{font-size:21px;font-weight:1000;color:#ffdf8a;min-width:44px}
 body.mobile-landscape .top #sound[aria-pressed=false],body.mobile-landscape .top #music[aria-pressed=false]{opacity:.64}
 body.mobile-landscape .top .btn:active,body.mobile-landscape #mobileFullScreen:active{filter:brightness(1.3)}
@@ -89,8 +85,8 @@ body.mobile-landscape.menu-ui .shop-entry{min-height:40px;border-radius:14px;box
 @media(prefers-reduced-motion:reduce){body.mobile-landscape .control,body.mobile-landscape .hero-choice{transition:none!important}}
 
 
-/* 15.7 — touch layout: explicit grid areas override legacy mobile rules. */
-body.mobile-landscape{--pad-button:clamp(44px,15.2dvh,76px);--pad-gap:clamp(6px,2.1dvh,11px);--pad-inset:clamp(9px,2.7dvh,17px)}
+/* 15.8 — touch layout: explicit grid areas override legacy mobile rules. */
+body.mobile-landscape{--pad-button:clamp(44px,calc(var(--aq-vh, 1dvh) * 15.2),76px);--pad-gap:clamp(6px,calc(var(--aq-vh, 1dvh) * 2.1),11px);--pad-inset:clamp(9px,calc(var(--aq-vh, 1dvh) * 2.7),17px)}
 body.mobile-landscape:not(.menu-ui) .controls{display:flex;justify-content:space-between;align-items:flex-end;touch-action:none}
 body.mobile-landscape .controls .group:first-child,
 body.mobile-landscape .controls .group:last-child{display:grid;grid-template-columns:repeat(2,var(--pad-button));grid-template-rows:repeat(2,var(--pad-button));gap:var(--pad-gap);align-items:center;justify-items:center}
@@ -102,72 +98,87 @@ body.mobile-landscape:not(.has-ladders):not(.in-orbit):not(.on-earth) .controls 
 body.mobile-landscape .controls .group:last-child [data-key=fire]{grid-area:2/1/3/2}
 body.mobile-landscape .controls .group:last-child [data-key=jump]{grid-area:2/2/3/3}
 body.mobile-landscape .controls .group:last-child [data-key=jet]{grid-area:1/2/2/3}
-body.mobile-landscape .controls .group:last-child [data-key=jump]::before{content:'▲';font-size:clamp(20px,6dvh,30px)}
+body.mobile-landscape .controls .group:last-child [data-key=jump]::before{content:'▲';font-size:clamp(20px,calc(var(--aq-vh, 1dvh) * 6),30px)}
 body.mobile-landscape .controls .control{opacity:.79;-webkit-tap-highlight-color:transparent}
 body.mobile-landscape .controls .control.down,body.mobile-landscape .controls .control:active{opacity:1}
 body.mobile-landscape .controls [data-key=jump],body.mobile-landscape .controls [data-key=fire]{opacity:.94}
-body.mobile-landscape .controls .control::after{font-size:clamp(9px,2.4dvh,12px)}
+body.mobile-landscape .controls .control::after{font-size:clamp(9px,calc(var(--aq-vh, 1dvh) * 2.4),12px)}
 body.mobile-landscape.in-orbit .controls .group:last-child{display:flex;align-items:end;justify-content:end}
 body.mobile-landscape.in-orbit .controls .group:last-child [data-key=fire]{display:grid;width:calc(var(--pad-button)*1.25);height:calc(var(--pad-button)*1.25)}
-body.mobile-landscape .top{top:max(calc(14dvh + env(safe-area-inset-top)),40px);right:var(--safe-right)}
+body.mobile-landscape .top{top:max(calc(calc(var(--aq-vh, 1dvh) * 14) + env(safe-area-inset-top)),40px);right:var(--safe-right)}
 body.mobile-landscape .top>div{gap:4px;flex-wrap:nowrap}
 body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-width:44px;min-height:44px}
 body.mobile-landscape .top .btn[aria-pressed=true]{color:#a7ffeb;border-color:#7edfd1}
 body.mobile-landscape .top #pause{color:#ffe396}
-body.mobile-landscape #arcadeHome .home-copy p{font-size:clamp(10px,3.8dvh,17px);margin-top:3%}
-body.mobile-landscape #arcadeHome .edition-label{font-size:clamp(8px,2.7dvh,13px)}
-body.mobile-landscape #arcadeHome .hit{font-size:clamp(12px,4.6dvh,23px);border-radius:14px}
+body.mobile-landscape #arcadeHome .home-copy p{font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 3.8),17px);margin-top:3%}
+body.mobile-landscape #arcadeHome .edition-label{font-size:clamp(8px,calc(var(--aq-vh, 1dvh) * 2.7),13px)}
+body.mobile-landscape #arcadeHome .hit{font-size:clamp(12px,calc(var(--aq-vh, 1dvh) * 4.6),23px);border-radius:14px}
 body.mobile-landscape #arcadeHome .home-play{top:54%;height:17%;min-height:44px}
 body.mobile-landscape #arcadeHome .home-map,body.mobile-landscape #arcadeHome .home-settings{top:74%;height:13%;min-height:40px}
-body.mobile-landscape .hero-select{justify-content:center;gap:clamp(3px,1.3dvh,8px)}
+body.mobile-landscape .hero-select{justify-content:center;gap:clamp(3px,calc(var(--aq-vh, 1dvh) * 1.3),8px)}
 body.mobile-landscape .hero-cards,body.mobile-landscape .hero-actions{width:min(72%,600px)}
-body.mobile-landscape .hero-choice canvas.hero-preview{max-height:34dvh}
-body.mobile-landscape .hero-choice small,body.mobile-landscape .hero-foot{font-size:clamp(10px,3.1dvh,14px);margin:0}
-body.mobile-landscape .hero-kicker{font-size:clamp(10px,2.8dvh,14px)}
+body.mobile-landscape .hero-choice canvas.hero-preview{max-height:calc(var(--aq-vh, 1dvh) * 34)}
+body.mobile-landscape .hero-choice small,body.mobile-landscape .hero-foot{font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 3.1),14px);margin:0}
+body.mobile-landscape .hero-kicker{font-size:clamp(10px,calc(var(--aq-vh, 1dvh) * 2.8),14px)}
 body.mobile-landscape .hero-actions .btn{min-height:44px;padding:4px 12px}
 body.mobile-landscape .overlay .panel{max-width:min(90%,560px)}
-body.mobile-landscape .overlay .panel h1{font-size:clamp(20px,10dvh,46px)}
-body.mobile-landscape .overlay .panel p{font-size:clamp(11px,3.8dvh,17px);margin:8px 0}
+body.mobile-landscape .overlay .panel h1{font-size:clamp(20px,calc(var(--aq-vh, 1dvh) * 10),46px)}
+body.mobile-landscape .overlay .panel p{font-size:clamp(11px,calc(var(--aq-vh, 1dvh) * 3.8),17px);margin:8px 0}
 body.mobile-landscape .arcade-dialog article{overscroll-behavior:contain}
 @media(max-height:340px) and (orientation:landscape){
  body.mobile-landscape{--pad-button:44px;--pad-gap:6px;--pad-inset:8px}
- body.mobile-landscape .hero-choice canvas.hero-preview{max-height:29dvh}
+ body.mobile-landscape .hero-choice canvas.hero-preview{max-height:calc(var(--aq-vh, 1dvh) * 29)}
  body.mobile-landscape .hero-select h2{margin:0}
  body.mobile-landscape #arcadeHome .home-map,body.mobile-landscape #arcadeHome .home-settings{min-height:36px}
 }
 
+
+/* 15.8: a landscape stage even when the OS keeps the browser in portrait. */
+html.aq-mobile{overflow:hidden;overscroll-behavior:none;background:#10132c}
+body.mobile-landscape{--aq-vh:1dvh}
+body.mobile-landscape.aq-rotated{--aq-vh:1dvw;position:fixed;inset:auto!important;left:0;top:0;width:100dvh!important;height:100dvw!important;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg);--safe-top:max(8px,env(safe-area-inset-right));--safe-right:max(10px,env(safe-area-inset-bottom));--safe-bottom:max(8px,env(safe-area-inset-left));--safe-left:max(10px,env(safe-area-inset-top))}
+body.mobile-landscape.aq-rotated .controls{left:max(var(--pad-inset),var(--safe-left));right:max(var(--pad-inset),var(--safe-right));bottom:max(var(--pad-inset),var(--safe-bottom))}
+body.mobile-landscape.aq-rotated .top,body.mobile-landscape.aq-rotated:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(var(--aq-vh)*14 + var(--safe-top)),40px)}
+body.mobile-landscape.aq-rotated #arcadeHome .home-copy,body.mobile-landscape.aq-rotated #arcadeHome .hit,body.mobile-landscape.aq-rotated #arcadeHome .home-version{margin-left:0}
+body.mobile-landscape .menu-mobile{display:none!important}
+body.mobile-landscape #arcadeMap,body.mobile-landscape #arcadeHome{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important}
 </style><!-- Embedded Poppins Bold{% endcapture -%}
-{%- capture body_with_gate %}<body class="menu-ui"><section id="rotateGate" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle"><div class="rotate-card"><span class="rotate-kicker">✦ ASTRO QUEST ✦</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="37" y="12" width="46" height="80" rx="8" stroke="#9aaaff" stroke-width="4" stroke-dasharray="6 5" opacity=".55"/><g transform="rotate(-90 60 60)"><rect x="37" y="20" width="46" height="80" rx="8" fill="#17234e" stroke="#ffe27c" stroke-width="4"/><rect x="43" y="30" width="34" height="60" rx="3" fill="#384a9e"/><path d="M50 75l9-15 7 8 6-10" stroke="#b6eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="95" r="2" fill="#ffe27c"/></g><path d="M94 20a37 37 0 0 1 11 28m-8-7 8 9 8-10" stroke="#79e8e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="rotateTitle" data-copy-en="ROTATE YOUR PHONE" data-copy-es="GIRA TU MÓVIL">ROTATE YOUR PHONE</h2><p data-copy-en="Astro Quest is designed to play in landscape. Turn your device sideways to continue." data-copy-es="Astro Quest se juega en horizontal. Gira tu dispositivo para continuar.">Astro Quest is designed to play in landscape. Turn your device sideways to continue.</p><button class="btn primary" id="rotateFullscreen" type="button" hidden data-copy-en="TRY FULL SCREEN" data-copy-es="PROBAR PANTALLA COMPLETA">TRY FULL SCREEN</button><small data-copy-en="If rotation is locked, enable auto-rotate on your phone." data-copy-es="Si el giro está bloqueado, activa la rotación automática del móvil.">If rotation is locked, enable auto-rotate on your phone.</small></div></section><main id="game"><button id="mobileFullScreen" class="btn" type="button" hidden aria-label="Full screen" title="Full screen">⛶</button>{% endcapture -%}
+{%- capture body_with_gate %}<body class="menu-ui"><script>(function(){var m=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(any-pointer: coarse)').matches&&navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=1024);if(m){document.documentElement.classList.add('aq-mobile');document.body.classList.add('mobile-landscape');document.body.classList.toggle('aq-rotated',matchMedia('(orientation: portrait)').matches)}})();</script><main id="game"><button id="mobileFullScreen" class="btn" type="button" hidden aria-label="Full screen" title="Full screen">⛶</button>{% endcapture -%}
 {%- capture language_initialization %}let language='en';
 let rotationBlocked=false;{% endcapture -%}
 {%- capture orientation_js %}
-// Mobile orientation gate. Screen Orientation API is best-effort; the gate works on iOS too.
-const rotateGate=$('#rotateGate'),rotateFullscreen=$('#rotateFullscreen'),mobileFullScreen=$('#mobileFullScreen');
+// Landscape without an orientation gate; use CSS rotation if native locking is unavailable.
+const mobileFullScreen=$('#mobileFullScreen');
 const rotatePortrait=matchMedia('(orientation: portrait)');
 const coarseTouch=matchMedia('(any-pointer: coarse)');
-function mobileOrientationDevice(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)|| (coarseTouch.matches&&navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<=1024));}
+function mobileOrientationDevice(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(coarseTouch.matches&&navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=1024);}
 function refreshOrientation(){
- const mobile=mobileOrientationDevice(),blocked=mobile&&rotatePortrait.matches;
- document.body.classList.toggle('mobile-landscape',mobile&&!blocked);
- if(blocked!==rotationBlocked){rotationBlocked=blocked;resetKeys();if(flight){flight.pointer=null;flight.target=null;}last=0;acc=0;}
- rotateGate.hidden=!blocked;$('#game').inert=blocked;document.body.classList.toggle('rotation-blocked',blocked);
+ const mobile=mobileOrientationDevice(),rotated=mobile&&rotatePortrait.matches,wasRotated=document.body.classList.contains('aq-rotated');
+ document.documentElement.classList.toggle('aq-mobile',mobile);
+ document.body.classList.toggle('mobile-landscape',mobile);
+ document.body.classList.toggle('aq-rotated',rotated);
+ if(wasRotated!==rotated){resetKeys();if(flight){flight.pointer=null;flight.target=null;}last=0;acc=0;}
  const supported=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
- rotateFullscreen.hidden=!supported;mobileFullScreen.hidden=!mobile||blocked||!supported;
- mobileFullScreen.textContent=document.fullscreenElement?'↙':'⛶';const fsLabel=document.fullscreenElement?L('Exit full screen','Salir de pantalla completa'):L('Full screen','Pantalla completa');mobileFullScreen.title=fsLabel;mobileFullScreen.setAttribute('aria-label',fsLabel);
+ mobileFullScreen.hidden=!mobile||!supported;
+ mobileFullScreen.textContent=document.fullscreenElement?'↙':'⛶';
+ const fsLabel=document.fullscreenElement?L('Exit full screen','Salir de pantalla completa'):L('Full screen','Pantalla completa');
+ mobileFullScreen.title=fsLabel;mobileFullScreen.setAttribute('aria-label',fsLabel);
 }
-async function tryLandscapeLock(){if(!mobileOrientationDevice()||!document.fullscreenElement||!screen.orientation||!screen.orientation.lock)return;try{await screen.orientation.lock('landscape');}catch(e){/* Manual rotation remains available. */}}
+async function tryLandscapeLock(){if(!mobileOrientationDevice()||!screen.orientation||!screen.orientation.lock)return;try{await screen.orientation.lock('landscape');}catch(e){/* CSS landscape remains active. */}}
 let fullscreenPending=false;
-async function enterMobileFullScreen(){if(fullscreenPending)return;fullscreenPending=true;try{if(!document.fullscreenElement&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();await tryLandscapeLock();}}catch(e){/* Browser may require manual rotation or installed web app. */}finally{fullscreenPending=false;refreshOrientation();}}
- rotateFullscreen.addEventListener('click',enterMobileFullScreen);
- mobileFullScreen.addEventListener('click',async()=>{if(document.fullscreenElement){try{await document.exitFullscreen();}catch(e){}refreshOrientation();}else await enterMobileFullScreen();});
- let mobileFullscreenAttempted=false;document.addEventListener('click',e=>{if(mobileFullscreenAttempted||!mobileOrientationDevice()||rotationBlocked||!e.target.closest('#arcadePlay,#mobilePlay,#mapStart,#start'))return;mobileFullscreenAttempted=true;enterMobileFullScreen();},true);
+async function enterMobileFullScreen(){if(fullscreenPending)return;fullscreenPending=true;try{if(!document.fullscreenElement&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}await tryLandscapeLock();}catch(e){/* No prompt or blocking screen. */}finally{fullscreenPending=false;refreshOrientation();}}
+mobileFullScreen.addEventListener('click',async()=>{if(document.fullscreenElement){try{await document.exitFullscreen();}catch(e){}refreshOrientation();}else await enterMobileFullScreen();});
+let mobileFullscreenAttempted=false;
+document.addEventListener('click',e=>{if(mobileFullscreenAttempted||!mobileOrientationDevice()||!e.target.closest('#arcadePlay,#mobilePlay,#mapStart,#start'))return;mobileFullscreenAttempted=true;enterMobileFullScreen();},true);
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)tryLandscapeLock();refreshOrientation();});
-window.addEventListener('resize',refreshOrientation,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',refreshOrientation,{passive:true});window.addEventListener('orientationchange',refreshOrientation,{passive:true});
+window.addEventListener('resize',refreshOrientation,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',refreshOrientation,{passive:true});
+window.addEventListener('orientationchange',refreshOrientation,{passive:true});
 if(rotatePortrait.addEventListener)rotatePortrait.addEventListener('change',refreshOrientation);else if(rotatePortrait.addListener)rotatePortrait.addListener(refreshOrientation);
-window.addEventListener('keydown',e=>{if(rotationBlocked&&e.target!==rotateFullscreen){e.preventDefault();e.stopImmediatePropagation();}},true);
-
-updateHeroUI();openHome();refreshOrientation();requestAnimationFrame(loop);{% endcapture -%}
-{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.7 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.7 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.7</span>' | replace: '15.3 · STAR VOYAGE', '15.7 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.7 · VIAJE ESTELAR' -%}
+updateHeroUI();openHome();refreshOrientation();tryLandscapeLock();requestAnimationFrame(loop);{% endcapture -%}
+{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.8 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.8 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.8</span>' | replace: '15.3 · STAR VOYAGE', '15.8 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.8 · VIAJE ESTELAR' -%}
+{%- assign game = game | replace: '(orientation:portrait)', '(orientation:portrait) and (hover:hover) and (pointer:fine)' -%}
+{%- assign game = game | replace: 'flight.target={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}', 'flight.target=document.body.classList.contains("aq-rotated")?{x:(e.clientY-b.top)*W/b.height,y:(b.right-e.clientX)*H/b.width}:{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}' -%}
 {%- assign game = game | replace: '</style><!-- Embedded Poppins Bold', orientation_css | replace: '<body class="menu-ui"><main id="game">', body_with_gate -%}
 {%- assign game = game | replace: "let language='en';", language_initialization | replace: 'const active=musicEnabled&&!document.hidden', 'const active=musicEnabled&&!rotationBlocked&&!document.hidden' -%}
 {%- assign game = game | replace: 'function loop(now){syncMusic();if(!last)', 'function loop(now){syncMusic();if(rotationBlocked){last=now;acc=0;requestAnimationFrame(loop);return;}if(!last)' | replace: 'updateHeroUI();openHome();requestAnimationFrame(loop);', orientation_js -%}
