@@ -4,13 +4,13 @@ layout: null
 {%- capture game -%}{% include astro-base-15.3.html %}{%- endcapture -%}
 {%- capture orientation_css %}
  
-/* 15.6 • Mobile landscape only. Desktop layout stays unchanged. */
+/* 15.7 • Mobile landscape only. Desktop layout stays unchanged. */
 #rotateGate[hidden]{display:none!important}
 #rotateGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;background:radial-gradient(ellipse at 50% 35%,#303484,#111334 60%,#080b20);padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center;color:#fff}
 .rotate-card{max-width:380px;display:grid;justify-items:center;gap:14px}.rotate-card svg{width:114px;height:114px;filter:drop-shadow(0 0 15px #8e9bff66)}.rotate-card h2{margin:0;color:#ffe27c;font-size:clamp(24px,7vw,34px);line-height:1.1}.rotate-card p{margin:0;color:#dce4ff;font-size:15px;line-height:1.5}.rotate-card .btn{min-height:44px}.rotate-kicker{font-size:12px;letter-spacing:2px;color:#99e5f4;font-weight:800}.rotate-card small{color:#a7b5dd;font-size:12px}
 body.rotation-blocked{overflow:hidden;touch-action:none}body.rotation-blocked #game{visibility:hidden;pointer-events:none}
 @media (orientation:landscape){body.mobile-landscape{min-height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:none}body.mobile-landscape .controls{left:max(2.2vw,env(safe-area-inset-left));right:max(2.2vw,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom))}}
-/* 15.6 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
+/* 15.7 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
 #mobileFullScreen[hidden]{display:none!important}
 #mobileFullScreen{display:none}
 body.mobile-landscape{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;min-height:0;padding:0!important;margin:0;overflow:hidden;overscroll-behavior:none;background:#10132c;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(10px,env(safe-area-inset-left));--safe-right:max(10px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -41,7 +41,7 @@ body.mobile-landscape #mobileFullScreen:not([hidden]){display:grid;place-items:c
 body.mobile-landscape:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(14dvh + env(safe-area-inset-top)),40px);left:var(--safe-left);transform:none}
 body.mobile-landscape:has(#arcadeDialog:not([hidden])) #mobileFullScreen{display:none!important}
 
-/* 15.6 — mobile arcade controller and menu polish */
+/* 15.7 — mobile arcade controller and menu polish */
 body.mobile-landscape{--pad-button:clamp(44px,14dvh,68px);--pad-gap:clamp(5px,1.8dvh,9px);--pad-inset:clamp(8px,2.4dvh,14px)}
 body.mobile-landscape .controls{left:max(var(--pad-inset),env(safe-area-inset-left));right:max(var(--pad-inset),env(safe-area-inset-right));bottom:max(var(--pad-inset),env(safe-area-inset-bottom));gap:var(--pad-gap);align-items:end;z-index:4}
 body.mobile-landscape .controls .group{display:grid;grid-template-columns:repeat(2,var(--pad-button));grid-template-rows:repeat(2,var(--pad-button));gap:var(--pad-gap);align-items:center;justify-items:center;position:relative}
@@ -88,6 +88,54 @@ body.mobile-landscape.menu-ui .shop-entry{min-height:40px;border-radius:14px;box
 @media(max-height:340px) and (orientation:landscape){body.mobile-landscape{--pad-button:44px;--pad-gap:5px}body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-height:34px}}
 @media(prefers-reduced-motion:reduce){body.mobile-landscape .control,body.mobile-landscape .hero-choice{transition:none!important}}
 
+
+/* 15.7 — touch layout: explicit grid areas override legacy mobile rules. */
+body.mobile-landscape{--pad-button:clamp(44px,15.2dvh,76px);--pad-gap:clamp(6px,2.1dvh,11px);--pad-inset:clamp(9px,2.7dvh,17px)}
+body.mobile-landscape:not(.menu-ui) .controls{display:flex;justify-content:space-between;align-items:flex-end;touch-action:none}
+body.mobile-landscape .controls .group:first-child,
+body.mobile-landscape .controls .group:last-child{display:grid;grid-template-columns:repeat(2,var(--pad-button));grid-template-rows:repeat(2,var(--pad-button));gap:var(--pad-gap);align-items:center;justify-items:center}
+body.mobile-landscape .controls .group:first-child [data-key=left]{grid-area:2/1/3/2}
+body.mobile-landscape .controls .group:first-child [data-key=right]{grid-area:2/2/3/3}
+body.mobile-landscape .controls .group:first-child [data-key=rise]{grid-area:1/1/2/2}
+body.mobile-landscape .controls .group:first-child [data-key=duck]{grid-area:1/2/2/3;justify-self:center}
+body.mobile-landscape:not(.has-ladders):not(.in-orbit):not(.on-earth) .controls .group:first-child [data-key=duck]{grid-area:1/1/2/3;justify-self:center}
+body.mobile-landscape .controls .group:last-child [data-key=fire]{grid-area:2/1/3/2}
+body.mobile-landscape .controls .group:last-child [data-key=jump]{grid-area:2/2/3/3}
+body.mobile-landscape .controls .group:last-child [data-key=jet]{grid-area:1/2/2/3}
+body.mobile-landscape .controls .group:last-child [data-key=jump]::before{content:'▲';font-size:clamp(20px,6dvh,30px)}
+body.mobile-landscape .controls .control{opacity:.79;-webkit-tap-highlight-color:transparent}
+body.mobile-landscape .controls .control.down,body.mobile-landscape .controls .control:active{opacity:1}
+body.mobile-landscape .controls [data-key=jump],body.mobile-landscape .controls [data-key=fire]{opacity:.94}
+body.mobile-landscape .controls .control::after{font-size:clamp(9px,2.4dvh,12px)}
+body.mobile-landscape.in-orbit .controls .group:last-child{display:flex;align-items:end;justify-content:end}
+body.mobile-landscape.in-orbit .controls .group:last-child [data-key=fire]{display:grid;width:calc(var(--pad-button)*1.25);height:calc(var(--pad-button)*1.25)}
+body.mobile-landscape .top{top:max(calc(14dvh + env(safe-area-inset-top)),40px);right:var(--safe-right)}
+body.mobile-landscape .top>div{gap:4px;flex-wrap:nowrap}
+body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-width:44px;min-height:44px}
+body.mobile-landscape .top .btn[aria-pressed=true]{color:#a7ffeb;border-color:#7edfd1}
+body.mobile-landscape .top #pause{color:#ffe396}
+body.mobile-landscape #arcadeHome .home-copy p{font-size:clamp(10px,3.8dvh,17px);margin-top:3%}
+body.mobile-landscape #arcadeHome .edition-label{font-size:clamp(8px,2.7dvh,13px)}
+body.mobile-landscape #arcadeHome .hit{font-size:clamp(12px,4.6dvh,23px);border-radius:14px}
+body.mobile-landscape #arcadeHome .home-play{top:54%;height:17%;min-height:44px}
+body.mobile-landscape #arcadeHome .home-map,body.mobile-landscape #arcadeHome .home-settings{top:74%;height:13%;min-height:40px}
+body.mobile-landscape .hero-select{justify-content:center;gap:clamp(3px,1.3dvh,8px)}
+body.mobile-landscape .hero-cards,body.mobile-landscape .hero-actions{width:min(72%,600px)}
+body.mobile-landscape .hero-choice canvas.hero-preview{max-height:34dvh}
+body.mobile-landscape .hero-choice small,body.mobile-landscape .hero-foot{font-size:clamp(10px,3.1dvh,14px);margin:0}
+body.mobile-landscape .hero-kicker{font-size:clamp(10px,2.8dvh,14px)}
+body.mobile-landscape .hero-actions .btn{min-height:44px;padding:4px 12px}
+body.mobile-landscape .overlay .panel{max-width:min(90%,560px)}
+body.mobile-landscape .overlay .panel h1{font-size:clamp(20px,10dvh,46px)}
+body.mobile-landscape .overlay .panel p{font-size:clamp(11px,3.8dvh,17px);margin:8px 0}
+body.mobile-landscape .arcade-dialog article{overscroll-behavior:contain}
+@media(max-height:340px) and (orientation:landscape){
+ body.mobile-landscape{--pad-button:44px;--pad-gap:6px;--pad-inset:8px}
+ body.mobile-landscape .hero-choice canvas.hero-preview{max-height:29dvh}
+ body.mobile-landscape .hero-select h2{margin:0}
+ body.mobile-landscape #arcadeHome .home-map,body.mobile-landscape #arcadeHome .home-settings{min-height:36px}
+}
+
 </style><!-- Embedded Poppins Bold{% endcapture -%}
 {%- capture body_with_gate %}<body class="menu-ui"><section id="rotateGate" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle"><div class="rotate-card"><span class="rotate-kicker">✦ ASTRO QUEST ✦</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="37" y="12" width="46" height="80" rx="8" stroke="#9aaaff" stroke-width="4" stroke-dasharray="6 5" opacity=".55"/><g transform="rotate(-90 60 60)"><rect x="37" y="20" width="46" height="80" rx="8" fill="#17234e" stroke="#ffe27c" stroke-width="4"/><rect x="43" y="30" width="34" height="60" rx="3" fill="#384a9e"/><path d="M50 75l9-15 7 8 6-10" stroke="#b6eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="95" r="2" fill="#ffe27c"/></g><path d="M94 20a37 37 0 0 1 11 28m-8-7 8 9 8-10" stroke="#79e8e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="rotateTitle" data-copy-en="ROTATE YOUR PHONE" data-copy-es="GIRA TU MÓVIL">ROTATE YOUR PHONE</h2><p data-copy-en="Astro Quest is designed to play in landscape. Turn your device sideways to continue." data-copy-es="Astro Quest se juega en horizontal. Gira tu dispositivo para continuar.">Astro Quest is designed to play in landscape. Turn your device sideways to continue.</p><button class="btn primary" id="rotateFullscreen" type="button" hidden data-copy-en="TRY FULL SCREEN" data-copy-es="PROBAR PANTALLA COMPLETA">TRY FULL SCREEN</button><small data-copy-en="If rotation is locked, enable auto-rotate on your phone." data-copy-es="Si el giro está bloqueado, activa la rotación automática del móvil.">If rotation is locked, enable auto-rotate on your phone.</small></div></section><main id="game"><button id="mobileFullScreen" class="btn" type="button" hidden aria-label="Full screen" title="Full screen">⛶</button>{% endcapture -%}
 {%- capture language_initialization %}let language='en';
@@ -108,17 +156,18 @@ function refreshOrientation(){
  mobileFullScreen.textContent=document.fullscreenElement?'↙':'⛶';const fsLabel=document.fullscreenElement?L('Exit full screen','Salir de pantalla completa'):L('Full screen','Pantalla completa');mobileFullScreen.title=fsLabel;mobileFullScreen.setAttribute('aria-label',fsLabel);
 }
 async function tryLandscapeLock(){if(!mobileOrientationDevice()||!document.fullscreenElement||!screen.orientation||!screen.orientation.lock)return;try{await screen.orientation.lock('landscape');}catch(e){/* Manual rotation remains available. */}}
-async function enterMobileFullScreen(){try{if(!document.fullscreenElement&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();await tryLandscapeLock();}}catch(e){/* Browser may require manual rotation or installed web app. */}refreshOrientation();}
+let fullscreenPending=false;
+async function enterMobileFullScreen(){if(fullscreenPending)return;fullscreenPending=true;try{if(!document.fullscreenElement&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();await tryLandscapeLock();}}catch(e){/* Browser may require manual rotation or installed web app. */}finally{fullscreenPending=false;refreshOrientation();}}
  rotateFullscreen.addEventListener('click',enterMobileFullScreen);
  mobileFullScreen.addEventListener('click',async()=>{if(document.fullscreenElement){try{await document.exitFullscreen();}catch(e){}refreshOrientation();}else await enterMobileFullScreen();});
- let mobileFullscreenAttempted=false;document.addEventListener('click',e=>{if(mobileFullscreenAttempted||!mobileOrientationDevice()||rotationBlocked||!e.target.closest('#arcadePlay,#mobilePlay,#mapStart'))return;mobileFullscreenAttempted=true;enterMobileFullScreen();},true);
+ let mobileFullscreenAttempted=false;document.addEventListener('click',e=>{if(mobileFullscreenAttempted||!mobileOrientationDevice()||rotationBlocked||!e.target.closest('#arcadePlay,#mobilePlay,#mapStart,#start'))return;mobileFullscreenAttempted=true;enterMobileFullScreen();},true);
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)tryLandscapeLock();refreshOrientation();});
 window.addEventListener('resize',refreshOrientation,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',refreshOrientation,{passive:true});window.addEventListener('orientationchange',refreshOrientation,{passive:true});
 if(rotatePortrait.addEventListener)rotatePortrait.addEventListener('change',refreshOrientation);else if(rotatePortrait.addListener)rotatePortrait.addListener(refreshOrientation);
 window.addEventListener('keydown',e=>{if(rotationBlocked&&e.target!==rotateFullscreen){e.preventDefault();e.stopImmediatePropagation();}},true);
 
 updateHeroUI();openHome();refreshOrientation();requestAnimationFrame(loop);{% endcapture -%}
-{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.6 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.6 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.6</span>' | replace: '15.3 · STAR VOYAGE', '15.6 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.6 · VIAJE ESTELAR' -%}
+{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.7 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.7 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.7</span>' | replace: '15.3 · STAR VOYAGE', '15.7 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.7 · VIAJE ESTELAR' -%}
 {%- assign game = game | replace: '</style><!-- Embedded Poppins Bold', orientation_css | replace: '<body class="menu-ui"><main id="game">', body_with_gate -%}
 {%- assign game = game | replace: "let language='en';", language_initialization | replace: 'const active=musicEnabled&&!document.hidden', 'const active=musicEnabled&&!rotationBlocked&&!document.hidden' -%}
 {%- assign game = game | replace: 'function loop(now){syncMusic();if(!last)', 'function loop(now){syncMusic();if(rotationBlocked){last=now;acc=0;requestAnimationFrame(loop);return;}if(!last)' | replace: 'updateHeroUI();openHome();requestAnimationFrame(loop);', orientation_js -%}
