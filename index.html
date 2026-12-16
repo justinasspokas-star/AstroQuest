@@ -4,13 +4,13 @@ layout: null
 {%- capture game -%}{% include astro-base-15.3.html %}{%- endcapture -%}
 {%- capture orientation_css %}
  
-/* 15.5 • Mobile landscape only. Desktop layout stays unchanged. */
+/* 15.6 • Mobile landscape only. Desktop layout stays unchanged. */
 #rotateGate[hidden]{display:none!important}
 #rotateGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;touch-action:manipulation;background:radial-gradient(ellipse at 50% 35%,#303484,#111334 60%,#080b20);padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center;color:#fff}
 .rotate-card{max-width:380px;display:grid;justify-items:center;gap:14px}.rotate-card svg{width:114px;height:114px;filter:drop-shadow(0 0 15px #8e9bff66)}.rotate-card h2{margin:0;color:#ffe27c;font-size:clamp(24px,7vw,34px);line-height:1.1}.rotate-card p{margin:0;color:#dce4ff;font-size:15px;line-height:1.5}.rotate-card .btn{min-height:44px}.rotate-kicker{font-size:12px;letter-spacing:2px;color:#99e5f4;font-weight:800}.rotate-card small{color:#a7b5dd;font-size:12px}
 body.rotation-blocked{overflow:hidden;touch-action:none}body.rotation-blocked #game{visibility:hidden;pointer-events:none}
 @media (orientation:landscape){body.mobile-landscape{min-height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:none}body.mobile-landscape .controls{left:max(2.2vw,env(safe-area-inset-left));right:max(2.2vw,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom))}}
-/* 15.5 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
+/* 15.6 — edge-to-edge mobile landscape. Fixed game coordinates stay intact. */
 #mobileFullScreen[hidden]{display:none!important}
 #mobileFullScreen{display:none}
 body.mobile-landscape{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;min-height:0;padding:0!important;margin:0;overflow:hidden;overscroll-behavior:none;background:#10132c;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(10px,env(safe-area-inset-left));--safe-right:max(10px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -40,6 +40,53 @@ body.mobile-landscape.menu-ui:has(#arcadeHome[hidden]) .shop-entry{display:none}
 body.mobile-landscape #mobileFullScreen:not([hidden]){display:grid;place-items:center;position:absolute;z-index:8;top:var(--safe-top);left:50%;transform:translateX(-50%);min-width:42px;min-height:34px;padding:4px 10px;font-size:14px;background:#17214de0;border:1px solid #9faeff;border-radius:9px;color:white;touch-action:manipulation}
 body.mobile-landscape:not(.menu-ui) #mobileFullScreen:not([hidden]){top:max(calc(14dvh + env(safe-area-inset-top)),40px);left:var(--safe-left);transform:none}
 body.mobile-landscape:has(#arcadeDialog:not([hidden])) #mobileFullScreen{display:none!important}
+
+/* 15.6 — mobile arcade controller and menu polish */
+body.mobile-landscape{--pad-button:clamp(44px,14dvh,68px);--pad-gap:clamp(5px,1.8dvh,9px);--pad-inset:clamp(8px,2.4dvh,14px)}
+body.mobile-landscape .controls{left:max(var(--pad-inset),env(safe-area-inset-left));right:max(var(--pad-inset),env(safe-area-inset-right));bottom:max(var(--pad-inset),env(safe-area-inset-bottom));gap:var(--pad-gap);align-items:end;z-index:4}
+body.mobile-landscape .controls .group{display:grid;grid-template-columns:repeat(2,var(--pad-button));grid-template-rows:repeat(2,var(--pad-button));gap:var(--pad-gap);align-items:center;justify-items:center;position:relative}
+body.mobile-landscape .controls .group::before{content:'';position:absolute;inset:-5px;border-radius:22px;background:linear-gradient(145deg,#10183538,#10183512);pointer-events:none;z-index:-1}
+body.mobile-landscape .controls .control{--rim:#a4baff;--face:#506ca2;--base:#182d53;--edge:#0c1a36;display:grid;place-content:center;justify-items:center;gap:1px;width:var(--pad-button);height:var(--pad-button);min-width:0;min-height:0;padding:0!important;border-radius:19px;border:1.5px solid var(--rim);border-bottom:3px solid var(--edge);background:linear-gradient(155deg,var(--face),var(--base));box-shadow:inset 0 1px 0 #ffffff60,0 3px 0 var(--edge),0 5px 13px #0005;color:#fff;opacity:.86;font-size:0!important;line-height:1;text-shadow:0 2px 2px #0005;transition:opacity .1s,transform .09s,filter .09s,box-shadow .09s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body.mobile-landscape .controls .control::before{content:var(--pad-icon);font-family:system-ui,sans-serif;font-size:clamp(19px,6dvh,29px);font-weight:900;line-height:1}
+body.mobile-landscape .controls .control::after{content:var(--pad-name,'');font-size:clamp(8px,2.2dvh,11px);font-weight:850;line-height:1.15;letter-spacing:.15px;white-space:nowrap;text-shadow:0 1px 2px #0008}
+body.mobile-landscape .controls .control.down,body.mobile-landscape .controls .control:active{opacity:1;transform:translateY(3px) scale(.96);filter:brightness(1.25);box-shadow:inset 0 2px 7px #0003,0 1px 0 var(--edge)}
+body.mobile-landscape .controls .control:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.mobile-landscape .controls [data-key=left]{grid-area:2/1;--pad-icon:'◀';--pad-name:'LEFT'}
+body.mobile-landscape .controls [data-key=right]{grid-area:2/2;--pad-icon:'▶';--pad-name:'RIGHT'}
+body.mobile-landscape .controls [data-key=rise]{grid-area:1/1;--pad-icon:'↑';--pad-name:'CLIMB';--rim:#8beae1;--face:#348b98;--base:#18546b;--edge:#123348}
+body.mobile-landscape .controls [data-key=duck]{grid-area:1/2;justify-self:center;--pad-icon:'↓';--pad-name:'DUCK';--rim:#c5b7f9;--face:#7161a7;--base:#392b69;--edge:#251c48}
+body.mobile-landscape:not(.has-ladders):not(.in-orbit):not(.on-earth) .controls [data-key=duck]{grid-area:1/1/2/3;justify-self:center;width:calc(var(--pad-button) * .9);height:calc(var(--pad-button) * .85);align-self:end}
+body.mobile-landscape .controls [data-key=jump]{grid-area:2/2;--pad-icon:'⬆';--pad-name:'JUMP';--rim:#a4fff2;--face:#32b8b2;--base:#177a83;--edge:#104550;border-radius:50%;width:calc(var(--pad-button) * 1.08);height:calc(var(--pad-button) * 1.08);opacity:.96}
+body.mobile-landscape .controls [data-key=fire]{grid-area:2/1;--pad-icon:'ϟ';--pad-name:'FIRE';--rim:#ffd29b;--face:#ef8550;--base:#b3315d;--edge:#701e46;border-radius:50%;opacity:.96}
+body.mobile-landscape .controls [data-key=jet]{grid-area:1/2;--pad-icon:'🚀';--pad-name:'BOOST';--rim:#ddc8ff;--face:#9a73dc;--base:#573a9d;--edge:#392467;border-radius:50%;width:calc(var(--pad-button) * .88);height:calc(var(--pad-button) * .88);align-self:end}
+body.mobile-landscape.can-rise .controls [data-key=rise],body.mobile-landscape.can-descend .controls [data-key=duck]{--rim:#fff4af;--face:#e7ad48;--base:#ab6b31;--edge:#75481c;opacity:1}
+body.mobile-landscape.in-orbit .controls .group:last-child{display:flex;align-items:end;justify-content:end}
+body.mobile-landscape.in-orbit .controls [data-key=fire]{width:calc(var(--pad-button) * 1.35);height:calc(var(--pad-button) * 1.35);--pad-icon:'ϟ';--pad-name:'FIRE';gap:3px}
+body.mobile-landscape.in-orbit .controls [data-key=fire]::before{font-size:clamp(28px,8dvh,40px)}
+body.mobile-landscape.in-orbit .controls [data-key=fire]::after{content:var(--pad-name);font-size:clamp(10px,2.5dvh,13px)}
+body.mobile-landscape.in-orbit .controls [data-key=rise]{--pad-name:'UP'}
+body.mobile-landscape.in-orbit .controls [data-key=duck]{--pad-name:'DOWN'}
+html:lang(es) body.mobile-landscape .controls [data-key=left]{--pad-name:'IZQ'}
+html:lang(es) body.mobile-landscape .controls [data-key=right]{--pad-name:'DER'}
+html:lang(es) body.mobile-landscape .controls [data-key=rise]{--pad-name:'SUBIR'}
+html:lang(es) body.mobile-landscape .controls [data-key=duck]{--pad-name:'BAJAR'}
+html:lang(es) body.mobile-landscape .controls [data-key=jump]{--pad-name:'SALTO'}
+html:lang(es) body.mobile-landscape .controls [data-key=fire]{--pad-name:'LÁSER'}
+html:lang(es) body.mobile-landscape .controls [data-key=jet]{--pad-name:'IMPULSO'}
+body.mobile-landscape:has(#overlay:not([hidden])) .controls{visibility:hidden}
+body.mobile-landscape .top>div{display:flex;gap:5px;align-items:center}
+body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-width:40px;min-height:40px;border-radius:13px;border:1px solid #a1b7ec80;border-bottom:3px solid #111e3d;background:linear-gradient(155deg,#364976e6,#142448e8);box-shadow:0 3px 9px #0004;color:#eef6ff;font-size:clamp(10px,2.6dvh,13px);padding:6px 9px}
+body.mobile-landscape .top #pause{font-size:21px;font-weight:1000;color:#ffdf8a;min-width:44px}
+body.mobile-landscape .top #sound[aria-pressed=false],body.mobile-landscape .top #music[aria-pressed=false]{opacity:.64}
+body.mobile-landscape .top .btn:active,body.mobile-landscape #mobileFullScreen:active{filter:brightness(1.3)}
+body.mobile-landscape .hero-actions .btn,body.mobile-landscape #arcadeDialog .btn,body.mobile-landscape #start,body.mobile-landscape #rotateFullscreen{min-height:44px;border-radius:14px;letter-spacing:.3px;box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #0004}
+body.mobile-landscape .hero-actions .primary,body.mobile-landscape #start,body.mobile-landscape #rotateFullscreen{background:linear-gradient(#fff0a4,#ffc05a);color:#32223c;border-color:#fff2b0;border-bottom-color:#a96732}
+body.mobile-landscape .hero-choice{border-radius:20px;transition:transform .12s,border-color .12s,box-shadow .12s}
+body.mobile-landscape .hero-choice:active{transform:scale(.97)}
+body.mobile-landscape #arcadeDialog article{border-radius:23px;box-shadow:0 12px 40px #0008,inset 0 1px #bdefff50}
+body.mobile-landscape.menu-ui .shop-entry{min-height:40px;border-radius:14px;box-shadow:0 4px 10px #0007}
+@media(max-height:340px) and (orientation:landscape){body.mobile-landscape{--pad-button:44px;--pad-gap:5px}body.mobile-landscape .top .btn,body.mobile-landscape #mobileFullScreen:not([hidden]){min-height:34px}}
+@media(prefers-reduced-motion:reduce){body.mobile-landscape .control,body.mobile-landscape .hero-choice{transition:none!important}}
 
 </style><!-- Embedded Poppins Bold{% endcapture -%}
 {%- capture body_with_gate %}<body class="menu-ui"><section id="rotateGate" hidden role="dialog" aria-modal="true" aria-labelledby="rotateTitle"><div class="rotate-card"><span class="rotate-kicker">✦ ASTRO QUEST ✦</span><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="37" y="12" width="46" height="80" rx="8" stroke="#9aaaff" stroke-width="4" stroke-dasharray="6 5" opacity=".55"/><g transform="rotate(-90 60 60)"><rect x="37" y="20" width="46" height="80" rx="8" fill="#17234e" stroke="#ffe27c" stroke-width="4"/><rect x="43" y="30" width="34" height="60" rx="3" fill="#384a9e"/><path d="M50 75l9-15 7 8 6-10" stroke="#b6eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="95" r="2" fill="#ffe27c"/></g><path d="M94 20a37 37 0 0 1 11 28m-8-7 8 9 8-10" stroke="#79e8e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="rotateTitle" data-copy-en="ROTATE YOUR PHONE" data-copy-es="GIRA TU MÓVIL">ROTATE YOUR PHONE</h2><p data-copy-en="Astro Quest is designed to play in landscape. Turn your device sideways to continue." data-copy-es="Astro Quest se juega en horizontal. Gira tu dispositivo para continuar.">Astro Quest is designed to play in landscape. Turn your device sideways to continue.</p><button class="btn primary" id="rotateFullscreen" type="button" hidden data-copy-en="TRY FULL SCREEN" data-copy-es="PROBAR PANTALLA COMPLETA">TRY FULL SCREEN</button><small data-copy-en="If rotation is locked, enable auto-rotate on your phone." data-copy-es="Si el giro está bloqueado, activa la rotación automática del móvil.">If rotation is locked, enable auto-rotate on your phone.</small></div></section><main id="game"><button id="mobileFullScreen" class="btn" type="button" hidden aria-label="Full screen" title="Full screen">⛶</button>{% endcapture -%}
@@ -71,7 +118,7 @@ if(rotatePortrait.addEventListener)rotatePortrait.addEventListener('change',refr
 window.addEventListener('keydown',e=>{if(rotationBlocked&&e.target!==rotateFullscreen){e.preventDefault();e.stopImmediatePropagation();}},true);
 
 updateHeroUI();openHome();refreshOrientation();requestAnimationFrame(loop);{% endcapture -%}
-{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.5 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.5 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.5</span>' | replace: '15.3 · STAR VOYAGE', '15.5 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.5 · VIAJE ESTELAR' -%}
+{%- assign game = game | replace: 'Astro Quest 15.3 — Full Adventure', 'Astro Quest 15.6 — Full Adventure' | replace: 'Astro Quest 15.3 — Aventura completa', 'Astro Quest 15.6 — Aventura completa' | replace: '✦ ASTRO QUEST 15.3</span>', '✦ ASTRO QUEST 15.6</span>' | replace: '15.3 · STAR VOYAGE', '15.6 · STAR VOYAGE' | replace: '15.3 · VIAJE ESTELAR', '15.6 · VIAJE ESTELAR' -%}
 {%- assign game = game | replace: '</style><!-- Embedded Poppins Bold', orientation_css | replace: '<body class="menu-ui"><main id="game">', body_with_gate -%}
 {%- assign game = game | replace: "let language='en';", language_initialization | replace: 'const active=musicEnabled&&!document.hidden', 'const active=musicEnabled&&!rotationBlocked&&!document.hidden' -%}
 {%- assign game = game | replace: 'function loop(now){syncMusic();if(!last)', 'function loop(now){syncMusic();if(rotationBlocked){last=now;acc=0;requestAnimationFrame(loop);return;}if(!last)' | replace: 'updateHeroUI();openHome();requestAnimationFrame(loop);', orientation_js -%}
